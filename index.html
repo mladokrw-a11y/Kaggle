@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f7">
+<title>Атлас букетов</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap mast"><a class="brand" href="#map">Атлас букетов</a>
+<nav aria-label="Разделы"><button data-view="map">Карта</button><button data-view="graph">Состав букетов</button><button data-view="catalog">Каталог</button></nav></div></header>
+<main class="wrap">
+<div class="toolbar"><div><h1 id="view-title">Карта сходства</h1><p id="view-count" aria-live="polite"></p></div>
+<label class="filter"><span class="sr">Растение</span><select id="class-filter"><option value="">Все растения</option></select></label></div>
+<div id="error" role="alert" hidden></div>
+<section id="map-view" class="workarea" aria-label="Карта сходства">
+<div id="map-stage"><canvas id="map-canvas" tabindex="0" aria-label="Карта фотографий. Используйте стрелки для перемещения, плюс и минус для масштаба, Enter для выбора."></canvas><div id="map-hint" hidden></div>
+<div class="zoom"><button id="zoom-out" aria-label="Отдалить">−</button><output id="zoom-percent">100%</output><button id="zoom-in" aria-label="Приблизить">+</button><button id="zoom-home" title="Показать всю карту" aria-label="Показать всю карту">⊡</button></div></div>
+<aside id="inspector" aria-label="Выбранное растение"></aside></section>
+<section id="graph-view" hidden><div class="workarea"><div><div id="graph-stage"></div><div id="graph-links"></div></div><aside id="graph-detail" aria-live="polite"></aside></div></section>
+<section id="catalog-view" hidden><div class="seg" aria-label="Показать"><button data-cat="class">Виды</button><button data-cat="crop">Вырезки</button><button data-cat="bouquet">Букеты</button></div><div id="cat-grid"></div><div class="pager" id="cat-pager"><button id="cat-prev">Назад</button><span id="cat-page"></span><button id="cat-next">Дальше</button></div></section>
+</main>
+<dialog id="bouquet-dialog"><div class="dialog-head"><h2 id="bouquet-title"></h2><button id="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body"><div id="bouquet-photo"></div><div id="bouquet-info"></div></div></dialog>
+<script src="data/observations.js"></script><script src="data/projection.js"></script><script src="map.js"></script><script src="app.js"></script>
+</body></html>
